@@ -4,7 +4,7 @@ This slice stores one canonical assignment per source identity. Linking multiple
 sources and source-write queues are separate work; no silent merge is performed.
 """
 
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from copy import deepcopy
 from datetime import UTC, datetime
 import hashlib
@@ -142,6 +142,8 @@ class HomeworkStore:
         scope = encode([binding[k] for k in ("system", "connectionId", "learnerId")])
         read_at = utc(envelope["readAt"])
         source_at = utc(envelope["sourceObservedAt"]) if envelope["sourceObservedAt"] else None
+        batch_id = str(uuid4())
+        recorded_at = now()
         result = {"created": 0, "changed": 0, "unchanged": 0, "quarantined": 0, "ignored": False}
         with self.transaction():
             if self._db.execute("SELECT 1 FROM children WHERE id=?", (child,)).fetchone() is None:
@@ -157,10 +159,11 @@ class HomeworkStore:
             scope_data = {k: envelope[k] for k in ("health", "coverage", "issues", "sourceRevision")}
             old_scope = json.loads(previous["envelope_json"]) if previous else None
             self._db.execute(
-                "INSERT INTO source_scopes VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET "
+                "INSERT INTO source_scopes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET "
+                "batch_id=excluded.batch_id, "
                 "last_read_at=excluded.last_read_at, last_source_observed_at=excluded.last_source_observed_at, "
                 "envelope_json=excluded.envelope_json",
-                (scope, child, binding["system"], binding["connectionId"], binding["learnerId"], read_at,
+                (scope, child, binding["system"], binding["connectionId"], binding["learnerId"], batch_id, read_at,
                  source_at or (previous["last_source_observed_at"] if previous else None), encode(scope_data)),
             )
             # Revisions and repeated reads are not meaningful history on their own.
@@ -170,6 +173,10 @@ class HomeworkStore:
             for record in envelope["records"]:
                 key = record["sourceKey"]
                 identity = record["sourceIdentity"]
+                if binding["system"] == "sparx" and source_at is None:
+                    self._quarantine(scope, record, "source_observation_time_unknown", read_at)
+                    result["quarantined"] += 1
+                    continue
                 if key is None or identity["basis"] == "unknown" or identity["confidence"] == "unknown":
                     self._quarantine(scope, record, "unusable_identity", read_at)
                     result["quarantined"] += 1
@@ -184,6 +191,11 @@ class HomeworkStore:
                     old_record = json.loads(old["latest_json"])
                     if meaningful(record) != meaningful(old_record):
                         self._quarantine(scope, record, "conflicting_same_source_observation", read_at)
+                        result["quarantined"] += 1
+                        continue
+                if old and not source_at and read_at == old["last_read_at"]:
+                    if meaningful(record) != meaningful(json.loads(old["latest_json"])):
+                        self._quarantine(scope, record, "conflicting_same_read", read_at)
                         result["quarantined"] += 1
                         continue
                 retained = json.loads(old["retained_json"]) if old else {}
@@ -217,11 +229,11 @@ class HomeworkStore:
                                   identityConfidence=identity["confidence"])
                 if old is None:
                     self._db.execute("INSERT INTO assignments VALUES (?, ?, 1, ?, ?, ?)",
-                                     (assignment_id, child, encode(projection), read_at, read_at))
+                                     (assignment_id, child, encode(projection), recorded_at, recorded_at))
                 elif changed:
                     self._db.execute(
                         "UPDATE assignments SET projection_json=?, revision=revision+1, updated_at=? "
-                        "WHERE id=? AND child_id=?", (encode(projection), read_at, assignment_id, child),
+                        "WHERE id=? AND child_id=?", (encode(projection), recorded_at, assignment_id, child),
                     )
                 incomplete_at = old["last_incomplete_observed_at"] if old else None
                 complete_at = old["first_complete_observed_at"] if old else None
@@ -230,13 +242,14 @@ class HomeworkStore:
                 if source_at and record["completion"]["value"] == "complete" and complete_at is None:
                     complete_at = source_at
                 self._db.execute(
-                    "INSERT INTO source_records VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+                    "INSERT INTO source_records VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
                     "ON CONFLICT(source_key) DO UPDATE SET latest_json=excluded.latest_json, "
                     "retained_json=excluded.retained_json, facts_fingerprint=excluded.facts_fingerprint, "
+                    "batch_id=excluded.batch_id, "
                     "last_read_at=excluded.last_read_at, source_observed_at=excluded.source_observed_at, "
                     "last_incomplete_observed_at=excluded.last_incomplete_observed_at, "
                     "first_complete_observed_at=excluded.first_complete_observed_at",
-                    (key, scope, child, assignment_id, encode(record), encode(retained), digest,
+                    (key, scope, child, assignment_id, encode(record), encode(retained), digest, batch_id,
                      read_at, source_at or (old["source_observed_at"] if old else None), incomplete_at, complete_at),
                 )
                 if changed:
@@ -244,8 +257,9 @@ class HomeworkStore:
                                 "assignment_imported" if old is None else "source_facts_changed",
                                 read_at, source_at, {"sourceKey": key, "facts": meaningful(effective)})
                 result["created" if old is None else "changed" if changed else "unchanged"] += 1
-            for subject in envelope["subjectSnapshots"]:
-                self._store_subject(child, scope, subject, read_at, source_at)
+            if binding["system"] != "sparx" or source_at is not None:
+                for subject in envelope["subjectSnapshots"]:
+                    self._store_subject(child, scope, subject, read_at, source_at)
         return result
 
     def _store_subject(self, child, scope, subject, read_at, source_at):
@@ -270,7 +284,7 @@ class HomeworkStore:
                 "INSERT INTO book_metadata VALUES (?, ?, ?, ?, ?, ?, 'source_title_author') "
                 "ON CONFLICT(scope_id, subject_id, title, author) DO UPDATE SET "
                 "description=COALESCE(excluded.description, book_metadata.description)",
-                (str(uuid4()), scope, identifier, book["title"], book["author"] or "", book["description"]),
+                (str(uuid4()), scope, identifier, book["title"], book["author"] or "", book["description"] or None),
             )
 
     def get_assignment(self, assignment_id, *, child_id):
@@ -286,9 +300,33 @@ class HomeworkStore:
         family = json.loads(addition[0]) if addition else {}
         effective = deepcopy(source)
         effective.update(deepcopy(family))
+        observation = self._db.execute(
+            "SELECT r.last_read_at, r.source_observed_at, r.latest_json, "
+            "r.batch_id=s.batch_id AS present, s.envelope_json "
+            "FROM source_records r JOIN source_scopes s ON s.id=r.scope_id WHERE r.assignment_id=?",
+            (assignment_id,),
+        ).fetchone()
+        quality = None
+        if observation is not None:
+            scope_data = json.loads(observation["envelope_json"])
+            quality = {"lastReadAt": observation["last_read_at"],
+                       "sourceObservedAt": observation["source_observed_at"],
+                       "presentInLatestBatch": bool(observation["present"]),
+                       "health": scope_data["health"], "coverage": scope_data["coverage"],
+                       "latestCompletion": json.loads(observation["latest_json"])["completion"]}
+            if not observation["present"]:
+                effective["supportsCompletionWrite"] = False
         return {"id": row["id"], "childId": row["child_id"], "revision": row["revision"],
                 "source": source, "family": family, "effective": effective,
-                "createdAt": row["created_at"], "updatedAt": row["updated_at"]}
+                "observation": quality, "createdAt": row["created_at"], "updatedAt": row["updated_at"]}
+
+    def snapshot(self):
+        children = [dict(row) for row in self._db.execute("SELECT * FROM children ORDER BY id")]
+        return {"storageVersion": SCHEMA_VERSION, "children": [
+            {**child, "assignments": self.list_assignments(child_id=child["id"]),
+             "subjectSnapshots": self.subject_snapshots(child_id=child["id"])}
+            for child in children
+        ]}
 
     def list_assignments(self, *, child_id):
         identifiers = self._db.execute("SELECT id FROM assignments WHERE child_id=? ORDER BY created_at, id",
@@ -387,7 +425,9 @@ class HomeworkStore:
             raise FileExistsError("Backup target already exists")
         destination.parent.mkdir(parents=True, exist_ok=True)
         try:
-            with sqlite3.connect(temporary) as backup:
+            descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            os.close(descriptor)
+            with closing(sqlite3.connect(temporary)) as backup:
                 self._db.backup(backup)
                 if backup.execute("PRAGMA integrity_check").fetchone()[0] != "ok" or \
                         backup.execute("PRAGMA foreign_key_check").fetchone() is not None:

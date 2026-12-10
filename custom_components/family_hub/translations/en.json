@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Family Hub",
+        "description": "Create the Family Hub storage foundation. This development version does not yet connect homework sources or create dashboard entities."
+      }
+    },
+    "abort": {
+      "already_configured": "Family Hub is already configured."
+    }
+  }
+}
