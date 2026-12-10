@@ -1,0 +1,1363 @@
+{
+  "schemaVersion": 1,
+  "binding": {
+    "system": "edulink",
+    "connectionId": "edulink-entry-example-1",
+    "childId": "child-example",
+    "learnerId": "learner-example"
+  },
+  "readAt": "2026-12-10T17:00:00Z",
+  "sourceObservedAt": null,
+  "sourceRevision": null,
+  "health": {
+    "status": "unknown",
+    "declaredStatus": "unknown"
+  },
+  "coverage": [
+    {
+      "scope": "current",
+      "sourceSubjectId": null,
+      "status": "observed",
+      "range": null
+    },
+    {
+      "scope": "older_catch_up",
+      "sourceSubjectId": null,
+      "status": "unknown",
+      "range": null
+    },
+    {
+      "scope": "calendar_window",
+      "sourceSubjectId": null,
+      "status": "observed",
+      "range": {
+        "start": "2026-11-10T00:00:00Z",
+        "end": "2027-01-10T00:00:00Z"
+      }
+    }
+  ],
+  "records": [
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-1\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-1",
+        "nativeAssignmentId": "edulink-item-example-1",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "current",
+      "sourceSubject": {
+        "id": null,
+        "name": "Religious Education"
+      },
+      "subject": {
+        "id": "religious_education",
+        "name": "Religious Education",
+        "basis": "configured_alias"
+      },
+      "title": "Example half-term booklet",
+      "titleBasis": "formatted_todo_summary",
+      "workTypes": [],
+      "description": {
+        "text": "Complete the three tasks in your homework booklet over the half term:\nWB 9 November - Primary research\nWB 23 November - Secondary research\nWB 7 December - Extended writing",
+        "coverage": "present",
+        "basis": "todo_description"
+      },
+      "publishedDue": {
+        "date": "2026-12-10",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "todo_flag",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher A",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": true,
+      "completionTracking": "manual",
+      "sourceStatus": "completed",
+      "evidence": {
+        "todoEntity": "todo.child_example_homework",
+        "todoSummary": "Religious Education: Example half-term booklet",
+        "todoUid": "edulink-item-example-1",
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-1",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-10"
+          },
+          "end": {
+            "date": "2026-12-11"
+          },
+          "summary": "Religious Education: Example half-term booklet",
+          "description": "Complete the three tasks in your homework booklet over the half term:\nWB 9 November - Primary research\nWB 23 November - Secondary research\nWB 7 December - Extended writing\nSet by Teacher A\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-1",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-2\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-2",
+        "nativeAssignmentId": "edulink-item-example-2",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "current",
+      "sourceSubject": {
+        "id": null,
+        "name": "History"
+      },
+      "subject": {
+        "id": "history",
+        "name": "History",
+        "basis": "configured_alias"
+      },
+      "title": "Revise for an assessment",
+      "titleBasis": "formatted_todo_summary",
+      "workTypes": [],
+      "description": {
+        "text": "Revise for the assessment on Friday 11 December. Complete the paper revision guide and hand it in on 11 December. A guide is mentioned as attached; no attachment link is present in this export.",
+        "coverage": "present",
+        "basis": "todo_description"
+      },
+      "publishedDue": {
+        "date": "2026-12-11",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "todo_flag",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher B",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": true,
+      "completionTracking": "manual",
+      "sourceStatus": "completed",
+      "evidence": {
+        "todoEntity": "todo.child_example_homework",
+        "todoSummary": "History: Revise for an assessment",
+        "todoUid": "edulink-item-example-2",
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-2",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-11"
+          },
+          "end": {
+            "date": "2026-12-12"
+          },
+          "summary": "History: Revise for an assessment",
+          "description": "Revise for the assessment on Friday 11 December. Complete the paper revision guide and hand it in on 11 December. A guide is mentioned as attached; no attachment link is present in this export.\nSet by Teacher B\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-2",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-3\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-3",
+        "nativeAssignmentId": "edulink-item-example-3",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "current",
+      "sourceSubject": {
+        "id": null,
+        "name": "Design and Technology"
+      },
+      "subject": {
+        "id": "design_and_technology",
+        "name": "Design and Technology",
+        "basis": "configured_alias"
+      },
+      "title": "Example booklet task",
+      "titleBasis": "formatted_todo_summary",
+      "workTypes": [],
+      "description": {
+        "text": "Complete the assigned task in your booklet.",
+        "coverage": "present",
+        "basis": "todo_description"
+      },
+      "publishedDue": {
+        "date": "2026-12-11",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "todo_flag",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher C",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": true,
+      "completionTracking": "manual",
+      "sourceStatus": "completed",
+      "evidence": {
+        "todoEntity": "todo.child_example_homework",
+        "todoSummary": "Design and Technology: Example booklet task",
+        "todoUid": "edulink-item-example-3",
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-3",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-11"
+          },
+          "end": {
+            "date": "2026-12-12"
+          },
+          "summary": "Design and Technology: Example booklet task",
+          "description": "Complete the assigned task in your booklet.\nSet by Teacher C\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-3",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-4\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-4",
+        "nativeAssignmentId": "edulink-item-example-4",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "current",
+      "sourceSubject": {
+        "id": null,
+        "name": "Art and Design / Art"
+      },
+      "subject": {
+        "id": "art_and_design_art",
+        "name": "Art and Design / Art",
+        "basis": "configured_alias"
+      },
+      "title": "Example photography competition",
+      "titleBasis": "formatted_todo_summary",
+      "workTypes": [],
+      "description": {
+        "text": "Create a photograph and email it to your teacher before Friday 11 December. You do not have to participate.",
+        "coverage": "present",
+        "basis": "todo_description"
+      },
+      "publishedDue": {
+        "date": "2026-12-11",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "incomplete",
+        "basis": "todo_flag",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher D",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": true,
+      "completionTracking": "manual",
+      "sourceStatus": "needs_action",
+      "evidence": {
+        "todoEntity": "todo.child_example_homework",
+        "todoSummary": "Art and Design / Art: Example photography competition",
+        "todoUid": "edulink-item-example-4",
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-4",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-11"
+          },
+          "end": {
+            "date": "2026-12-12"
+          },
+          "summary": "Art and Design / Art: Example photography competition",
+          "description": "Create a photograph and email it to your teacher before Friday 11 December. You do not have to participate.\nSet by Teacher D\nNot submitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-4",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-5\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-5",
+        "nativeAssignmentId": "edulink-item-example-5",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "current",
+      "sourceSubject": {
+        "id": null,
+        "name": "Spanish"
+      },
+      "subject": {
+        "id": "spanish",
+        "name": "Spanish",
+        "basis": "configured_alias"
+      },
+      "title": "Example vocabulary due Tuesday",
+      "titleBasis": "formatted_todo_summary",
+      "workTypes": [],
+      "description": {
+        "text": "Learn the assigned vocabulary.",
+        "coverage": "present",
+        "basis": "todo_description"
+      },
+      "publishedDue": {
+        "date": "2026-12-15",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "incomplete",
+        "basis": "todo_flag",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher E",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": true,
+      "completionTracking": "manual",
+      "sourceStatus": "needs_action",
+      "evidence": {
+        "todoEntity": "todo.child_example_homework",
+        "todoSummary": "Spanish: Example vocabulary due Tuesday",
+        "todoUid": "edulink-item-example-5",
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-5",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-15"
+          },
+          "end": {
+            "date": "2026-12-16"
+          },
+          "summary": "Spanish: Example vocabulary due Tuesday",
+          "description": "Learn the assigned vocabulary.\nSet by Teacher E\nNot submitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-5",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-6\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-6",
+        "nativeAssignmentId": "edulink-item-example-6",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "English"
+      },
+      "subject": {
+        "id": "english",
+        "name": "English",
+        "basis": "configured_alias"
+      },
+      "title": "Sparx Reader",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-12",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher F",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-6",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-12"
+          },
+          "end": {
+            "date": "2026-11-13"
+          },
+          "summary": "English: Sparx Reader",
+          "description": "Set by Teacher F\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-6",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-7\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-7",
+        "nativeAssignmentId": "edulink-item-example-7",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Religious Education"
+      },
+      "subject": {
+        "id": "religious_education",
+        "name": "Religious Education",
+        "basis": "configured_alias"
+      },
+      "title": "Earlier half-term booklet",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-12",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "incomplete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher A",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Not submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-7",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-12"
+          },
+          "end": {
+            "date": "2026-11-13"
+          },
+          "summary": "Religious Education: Earlier half-term booklet",
+          "description": "Set by Teacher A\nNot submitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-7",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-8\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-8",
+        "nativeAssignmentId": "edulink-item-example-8",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Spanish"
+      },
+      "subject": {
+        "id": "spanish",
+        "name": "Spanish",
+        "basis": "configured_alias"
+      },
+      "title": "Earlier vocabulary 4",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-11",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher E",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-8",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-11"
+          },
+          "end": {
+            "date": "2026-11-12"
+          },
+          "summary": "Spanish: Earlier vocabulary 4",
+          "description": "Set by Teacher E\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-8",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-9\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-9",
+        "nativeAssignmentId": "edulink-item-example-9",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Art and Design / Art"
+      },
+      "subject": {
+        "id": "art_and_design_art",
+        "name": "Art and Design / Art",
+        "basis": "configured_alias"
+      },
+      "title": "Example texture work",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-18",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher G",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-9",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-18"
+          },
+          "end": {
+            "date": "2026-11-19"
+          },
+          "summary": "Art and Design / Art: Example texture work",
+          "description": "Set by Teacher G\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-9",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-10\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-10",
+        "nativeAssignmentId": "edulink-item-example-10",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Citizenship"
+      },
+      "subject": {
+        "id": "citizenship",
+        "name": "Citizenship",
+        "basis": "configured_alias"
+      },
+      "title": "Example online quiz",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-30",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher H",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-10",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-30"
+          },
+          "end": {
+            "date": "2026-12-01"
+          },
+          "summary": "Citizenship: Example online quiz",
+          "description": "Set by Teacher H\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-10",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-11\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-11",
+        "nativeAssignmentId": "edulink-item-example-11",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Information and Communication Technology"
+      },
+      "subject": {
+        "id": "information_and_communication_technology",
+        "name": "Information and Communication Technology",
+        "basis": "configured_alias"
+      },
+      "title": "Example booklet 3",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-16",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher I",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-11",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-16"
+          },
+          "end": {
+            "date": "2026-11-17"
+          },
+          "summary": "Information and Communication Technology: Example booklet 3",
+          "description": "Set by Teacher I\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-11",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-12\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-12",
+        "nativeAssignmentId": "edulink-item-example-12",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Spanish"
+      },
+      "subject": {
+        "id": "spanish",
+        "name": "Spanish",
+        "basis": "configured_alias"
+      },
+      "title": "Example reading assessment",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-18",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher E",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-12",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-18"
+          },
+          "end": {
+            "date": "2026-11-19"
+          },
+          "summary": "Spanish: Example reading assessment",
+          "description": "Set by Teacher E\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-12",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-13\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-13",
+        "nativeAssignmentId": "edulink-item-example-13",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Spanish"
+      },
+      "subject": {
+        "id": "spanish",
+        "name": "Spanish",
+        "basis": "configured_alias"
+      },
+      "title": "Example assessment update",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-17",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher E",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-13",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-17"
+          },
+          "end": {
+            "date": "2026-11-18"
+          },
+          "summary": "Spanish: Example assessment update",
+          "description": "Set by Teacher E\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-13",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-14\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-14",
+        "nativeAssignmentId": "edulink-item-example-14",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Design and Technology"
+      },
+      "subject": {
+        "id": "design_and_technology",
+        "name": "Design and Technology",
+        "basis": "configured_alias"
+      },
+      "title": "Example later booklet task",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-27",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher C",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-14",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-27"
+          },
+          "end": {
+            "date": "2026-11-28"
+          },
+          "summary": "Design and Technology: Example later booklet task",
+          "description": "Set by Teacher C\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-14",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-15\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-15",
+        "nativeAssignmentId": "edulink-item-example-15",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Art and Design / Art"
+      },
+      "subject": {
+        "id": "art_and_design_art",
+        "name": "Art and Design / Art",
+        "basis": "configured_alias"
+      },
+      "title": "Example art homework",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-12-02",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher G",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-15",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-02"
+          },
+          "end": {
+            "date": "2026-12-03"
+          },
+          "summary": "Art and Design / Art: Example art homework",
+          "description": "Set by Teacher G\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-15",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-16\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-16",
+        "nativeAssignmentId": "edulink-item-example-16",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Spanish"
+      },
+      "subject": {
+        "id": "spanish",
+        "name": "Spanish",
+        "basis": "configured_alias"
+      },
+      "title": "Earlier vocabulary 5",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-11-25",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher E",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-16",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-11-25"
+          },
+          "end": {
+            "date": "2026-11-26"
+          },
+          "summary": "Spanish: Earlier vocabulary 5",
+          "description": "Set by Teacher E\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-16",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-17\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-17",
+        "nativeAssignmentId": "edulink-item-example-17",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Spanish"
+      },
+      "subject": {
+        "id": "spanish",
+        "name": "Spanish",
+        "basis": "configured_alias"
+      },
+      "title": "Earlier vocabulary 6",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-12-02",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher E",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-17",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-02"
+          },
+          "end": {
+            "date": "2026-12-03"
+          },
+          "summary": "Spanish: Earlier vocabulary 6",
+          "description": "Set by Teacher E\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-17",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-18\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-18",
+        "nativeAssignmentId": "edulink-item-example-18",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Information and Communication Technology"
+      },
+      "subject": {
+        "id": "information_and_communication_technology",
+        "name": "Information and Communication Technology",
+        "basis": "configured_alias"
+      },
+      "title": "Example booklet 4: Further tasks",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-12-07",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher I",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-18",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-07"
+          },
+          "end": {
+            "date": "2026-12-08"
+          },
+          "summary": "Information and Communication Technology: Example booklet 4: Further tasks",
+          "description": "Set by Teacher I\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-18",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    },
+    {
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-19\"]",
+      "sourceIdentity": {
+        "assignmentId": "edulink-item-example-19",
+        "nativeAssignmentId": "edulink-item-example-19",
+        "subjectScope": null,
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "calendar_only",
+      "sourceSubject": {
+        "id": null,
+        "name": "Spanish"
+      },
+      "subject": {
+        "id": "spanish",
+        "name": "Spanish",
+        "basis": "configured_alias"
+      },
+      "title": "Earlier vocabulary 7",
+      "titleBasis": "formatted_calendar_summary",
+      "workTypes": [],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "calendar_body"
+      },
+      "publishedDue": {
+        "date": "2026-12-09",
+        "at": null,
+        "timeZone": "Europe/London",
+        "precision": "date"
+      },
+      "completion": {
+        "value": "complete",
+        "basis": "calendar_suffix",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": null,
+      "teacher": {
+        "name": "Teacher E",
+        "nativeId": null,
+        "basis": "calendar_suffix"
+      },
+      "supportsCompletionWrite": false,
+      "completionTracking": "manual",
+      "sourceStatus": "Submitted",
+      "evidence": {
+        "calendarEntity": "calendar.child_example_homework",
+        "calendarUid": "learner-example_edulink-item-example-19",
+        "calendarEvent": {
+          "start": {
+            "date": "2026-12-09"
+          },
+          "end": {
+            "date": "2026-12-10"
+          },
+          "summary": "Spanish: Earlier vocabulary 7",
+          "description": "Set by Teacher E\nSubmitted",
+          "location": null,
+          "uid": "learner-example_edulink-item-example-19",
+          "recurrence_id": null,
+          "rrule": null,
+          "status": null
+        }
+      }
+    }
+  ],
+  "subjectSnapshots": [],
+  "issues": [
+    {
+      "code": "source_freshness_unknown",
+      "sourceKey": null
+    },
+    {
+      "code": "older_catch_up_unknown",
+      "sourceKey": null
+    },
+    {
+      "code": "calendar_only_recovery_needs_review",
+      "sourceKey": "[\"edulink\",\"edulink-entry-example-1\",\"child-example\",\"learner-example\",null,\"edulink-item-example-7\"]"
+    }
+  ]
+}

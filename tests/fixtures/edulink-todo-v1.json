@@ -1,0 +1,41 @@
+{
+  "todo.child_example_homework": {
+    "items": [
+      {
+        "summary": "Religious Education: Example half-term booklet",
+        "uid": "edulink-item-example-1",
+        "status": "completed",
+        "due": "2026-12-10",
+        "description": "Complete the three tasks in your homework booklet over the half term:\nWB 9 November - Primary research\nWB 23 November - Secondary research\nWB 7 December - Extended writing"
+      },
+      {
+        "summary": "History: Revise for an assessment",
+        "uid": "edulink-item-example-2",
+        "status": "completed",
+        "due": "2026-12-11",
+        "description": "Revise for the assessment on Friday 11 December. Complete the paper revision guide and hand it in on 11 December. A guide is mentioned as attached; no attachment link is present in this export."
+      },
+      {
+        "summary": "Design and Technology: Example booklet task",
+        "uid": "edulink-item-example-3",
+        "status": "completed",
+        "due": "2026-12-11",
+        "description": "Complete the assigned task in your booklet."
+      },
+      {
+        "summary": "Art and Design / Art: Example photography competition",
+        "uid": "edulink-item-example-4",
+        "status": "needs_action",
+        "due": "2026-12-11",
+        "description": "Create a photograph and email it to your teacher before Friday 11 December. You do not have to participate."
+      },
+      {
+        "summary": "Spanish: Example vocabulary due Tuesday",
+        "uid": "edulink-item-example-5",
+        "status": "needs_action",
+        "due": "2026-12-15",
+        "description": "Learn the assigned vocabulary."
+      }
+    ]
+  }
+}

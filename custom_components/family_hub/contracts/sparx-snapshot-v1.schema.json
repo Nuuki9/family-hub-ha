@@ -1,0 +1,534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Family Hub consumed Sparx snapshot schema 1 (Sparx 0.6.0 profile)",
+  "description": "First executable source-input contract based on the live 10 December 2026 sample and inspected 0.6.0 export. This is not the canonical PWA API, final persistence schema, or a claim of older catch-up coverage. Extra object fields are tolerated; unknown schema versions require review.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "config_entry_id",
+    "child",
+    "snapshot_revision",
+    "observed_at",
+    "data_status",
+    "subjects"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "source": {
+      "const": "sparx"
+    },
+    "config_entry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "child": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshot_revision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data_status": {
+      "enum": [
+        "fresh",
+        "stale",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/subject"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "book": {
+      "type": "object",
+      "required": [
+        "title",
+        "author",
+        "description",
+        "progress_percent"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "progress_percent": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "points": {
+      "type": "object",
+      "required": [
+        "earned",
+        "target"
+      ],
+      "properties": {
+        "earned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "streak": {
+      "type": "object",
+      "required": [
+        "count",
+        "since",
+        "pending_due_date",
+        "at_least"
+      ],
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "since": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pending_due_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "at_least": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "star": {
+      "type": "object",
+      "required": [
+        "starred",
+        "final"
+      ],
+      "properties": {
+        "starred": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "final": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "recognition": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "total_xp": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "xp_level": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_srp": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gold_reader": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "star_streak": {
+          "$ref": "#/$defs/streak"
+        },
+        "star_observations": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/star"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "current",
+        "older_catch_up"
+      ],
+      "properties": {
+        "current": {
+          "enum": [
+            "observed",
+            "no_current_homework",
+            "unknown"
+          ]
+        },
+        "older_catch_up": {
+          "const": "unknown",
+          "description": "Consumed 0.6.0 profile: older catch-up is explicitly not enumerated. Review the contract when support is added."
+        }
+      },
+      "additionalProperties": true
+    },
+    "assignment": {
+      "type": "object",
+      "required": [
+        "assignment_id",
+        "native_assignment_id",
+        "identity_basis",
+        "identity_confidence",
+        "role",
+        "status",
+        "completion",
+        "completion_basis",
+        "due_date",
+        "due_at",
+        "due_timezone",
+        "due_precision",
+        "reported_percent",
+        "display_percent",
+        "display_basis",
+        "reading_points",
+        "instructions"
+      ],
+      "properties": {
+        "assignment_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "native_assignment_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "identity_basis": {
+          "enum": [
+            "provider",
+            "due_date",
+            "unknown"
+          ]
+        },
+        "identity_confidence": {
+          "enum": [
+            "high",
+            "low",
+            "unknown"
+          ]
+        },
+        "role": {
+          "enum": [
+            "current",
+            "catch_up",
+            "past"
+          ]
+        },
+        "status": {
+          "enum": [
+            "due",
+            "overdue",
+            "complete",
+            "unknown"
+          ]
+        },
+        "completion": {
+          "enum": [
+            "complete",
+            "incomplete",
+            null
+          ]
+        },
+        "completion_basis": {
+          "enum": [
+            "provider_status",
+            "reported_percent",
+            null
+          ]
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "due_timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due_precision": {
+          "enum": [
+            "date",
+            "time",
+            null
+          ]
+        },
+        "reported_percent": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "display_percent": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "display_basis": {
+          "enum": [
+            "reported_percent",
+            "srp_ratio",
+            null
+          ]
+        },
+        "reading_points": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/points"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "subject": {
+      "type": "object",
+      "required": [
+        "subject_id",
+        "subject_name",
+        "data_status",
+        "coverage",
+        "quality_warnings",
+        "observed_overdue_count",
+        "assignments",
+        "recognition",
+        "current_book",
+        "recent_books"
+      ],
+      "properties": {
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "subject_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data_status": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unavailable",
+            "unknown"
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "quality_warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed_overdue_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assignment"
+          }
+        },
+        "recognition": {
+          "$ref": "#/$defs/recognition"
+        },
+        "current_book": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/book"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recent_books": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/book"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

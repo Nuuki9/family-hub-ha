@@ -1,0 +1,733 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Family Hub homework import v1",
+  "description": "Adapter-to-core source observation envelope. Not the canonical assignment, database schema or PWA API. No source writes, RAG or completion workflow are enabled by validation.",
+  "$defs": {
+    "subject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "due": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "precision": {
+          "enum": [
+            "date",
+            "datetime"
+          ]
+        }
+      },
+      "required": [
+        "date",
+        "at",
+        "timeZone",
+        "precision"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "assignmentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nativeAssignmentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subjectScope": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "enum": [
+            "provider",
+            "due_date",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "low",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "assignmentId",
+        "nativeAssignmentId",
+        "subjectScope",
+        "basis",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "sourceKey": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceIdentity": {
+          "$ref": "#/$defs/identity"
+        },
+        "sourceScope": {
+          "enum": [
+            "current",
+            "past",
+            "catch_up",
+            "calendar_only"
+          ]
+        },
+        "sourceSubject": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "titleBasis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workTypes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "reading"
+            ]
+          }
+        },
+        "description": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "coverage": {
+              "enum": [
+                "present",
+                "missing"
+              ]
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "text",
+            "coverage",
+            "basis"
+          ],
+          "additionalProperties": false
+        },
+        "publishedDue": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/due"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completion": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "enum": [
+                "complete",
+                "incomplete",
+                "unknown"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "provider_status",
+                "reported_percent",
+                "todo_flag",
+                "calendar_suffix",
+                "unknown"
+              ]
+            },
+            "actualCompletedAt": {
+              "type": "null"
+            },
+            "actor": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "value",
+            "basis",
+            "actualCompletedAt",
+            "actor"
+          ],
+          "additionalProperties": false
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "reportedPercent": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "displayPercent": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "displayBasis": {
+                  "enum": [
+                    "reported_percent",
+                    "srp_ratio",
+                    null
+                  ]
+                },
+                "readingPoints": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "earned",
+                        "target"
+                      ],
+                      "properties": {
+                        "earned": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "target": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "reportedPercent",
+                "displayPercent",
+                "displayBasis",
+                "readingPoints"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "teacher": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "nativeId": {
+                  "type": "null"
+                },
+                "basis": {
+                  "enum": [
+                    "calendar_suffix"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "nativeId",
+                "basis"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supportsCompletionWrite": {
+          "type": "boolean"
+        },
+        "completionTracking": {
+          "enum": [
+            "source",
+            "manual"
+          ]
+        },
+        "sourceStatus": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sourceKey",
+        "sourceIdentity",
+        "sourceScope",
+        "sourceSubject",
+        "subject",
+        "title",
+        "titleBasis",
+        "workTypes",
+        "description",
+        "publishedDue",
+        "completion",
+        "progress",
+        "teacher",
+        "supportsCompletionWrite",
+        "completionTracking",
+        "sourceStatus",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "enum": [
+            "sparx",
+            "edulink"
+          ]
+        },
+        "connectionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "learnerId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "system",
+        "connectionId",
+        "childId",
+        "learnerId"
+      ],
+      "additionalProperties": false
+    },
+    "range": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "enum": [
+            "current",
+            "calendar_window",
+            "older_catch_up"
+          ]
+        },
+        "sourceSubjectId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "no_current_homework",
+            "unknown",
+            "partial"
+          ]
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "scope",
+        "sourceSubjectId",
+        "status",
+        "range"
+      ],
+      "additionalProperties": false
+    },
+    "subjectSnapshot": {
+      "type": "object",
+      "properties": {
+        "sourceSubjectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceSubjectName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "dataStatus": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unavailable",
+            "unknown"
+          ]
+        },
+        "recognition": {
+          "type": "object"
+        },
+        "currentBook": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recentBooks": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "qualityWarnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observedOverdueCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sourceSubjectId",
+        "sourceSubjectName",
+        "subject",
+        "dataStatus",
+        "recognition",
+        "currentBook",
+        "recentBooks",
+        "qualityWarnings",
+        "observedOverdueCount"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "binding": {
+      "$ref": "#/$defs/binding"
+    },
+    "readAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sourceObservedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceRevision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "health": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unavailable",
+            "unknown"
+          ]
+        },
+        "declaredStatus": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unavailable",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "declaredStatus"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/coverage"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "subjectSnapshots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/subjectSnapshot"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceKey": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "sourceKey"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "binding",
+    "readAt",
+    "sourceObservedAt",
+    "sourceRevision",
+    "health",
+    "coverage",
+    "records",
+    "subjectSnapshots",
+    "issues"
+  ],
+  "additionalProperties": false
+}

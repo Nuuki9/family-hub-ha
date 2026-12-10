@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "source": "sparx",
+  "config_entry_id": "sparx-entry-example-1",
+  "child": "Example Student",
+  "snapshot_revision": "synthetic-snapshot-001",
+  "observed_at": "2026-12-10T15:30:00+00:00",
+  "data_status": "fresh",
+  "subjects": [
+    {
+      "subject_id": "maths",
+      "subject_name": "Maths",
+      "data_status": "fresh",
+      "coverage": {
+        "current": "observed",
+        "older_catch_up": "unknown"
+      },
+      "quality_warnings": [],
+      "observed_overdue_count": 0,
+      "assignments": [
+        {
+          "assignment_id": "maths-assignment-example-1",
+          "native_assignment_id": "maths-assignment-example-1",
+          "identity_basis": "provider",
+          "identity_confidence": "high",
+          "role": "current",
+          "status": "due",
+          "completion": "incomplete",
+          "completion_basis": "reported_percent",
+          "due_date": "2026-12-16",
+          "due_at": "2026-12-16T18:00:00+00:00",
+          "due_timezone": "Europe/London",
+          "due_precision": "time",
+          "reported_percent": 0,
+          "display_percent": 0,
+          "display_basis": "reported_percent",
+          "reading_points": null,
+          "instructions": "Due: Wed 16th December 6pm\n0%"
+        }
+      ],
+      "recognition": {
+        "total_xp": 4500,
+        "xp_level": 4
+      },
+      "current_book": null,
+      "recent_books": []
+    },
+    {
+      "subject_id": "reader",
+      "subject_name": "Reader",
+      "data_status": "fresh",
+      "coverage": {
+        "current": "observed",
+        "older_catch_up": "unknown"
+      },
+      "quality_warnings": [],
+      "observed_overdue_count": 0,
+      "assignments": [
+        {
+          "assignment_id": "reader:2026-12-17",
+          "native_assignment_id": null,
+          "identity_basis": "due_date",
+          "identity_confidence": "low",
+          "role": "current",
+          "status": "due",
+          "completion": "incomplete",
+          "completion_basis": "reported_percent",
+          "due_date": "2026-12-17",
+          "due_at": "2026-12-17T08:00:00+00:00",
+          "due_timezone": "Europe/London",
+          "due_precision": "time",
+          "reported_percent": 0,
+          "display_percent": 0,
+          "display_basis": "reported_percent",
+          "reading_points": {
+            "earned": 0,
+            "target": 300
+          },
+          "instructions": null
+        }
+      ],
+      "recognition": {
+        "total_srp": 9600,
+        "gold_reader": true,
+        "star_streak": {
+          "count": 6,
+          "since": "2026-11-05",
+          "pending_due_date": "2026-12-17",
+          "at_least": true
+        },
+        "star_observations": {
+          "2026-11-12": {
+            "starred": true,
+            "final": true
+          },
+          "2026-11-19": {
+            "starred": true,
+            "final": true
+          },
+          "2026-11-26": {
+            "starred": true,
+            "final": true
+          },
+          "2026-12-03": {
+            "starred": true,
+            "final": true
+          },
+          "2026-12-10": {
+            "starred": true,
+            "final": true
+          },
+          "2026-12-17": {
+            "starred": false,
+            "final": false
+          }
+        }
+      },
+      "current_book": {
+        "title": "Example Adventure",
+        "author": "Example Author A",
+        "description": "A fictional book summary used for source-mapping tests.",
+        "progress_percent": 50
+      },
+      "recent_books": [
+        {
+          "title": "Example Adventure",
+          "author": "Example Author A",
+          "description": null,
+          "progress_percent": 50
+        },
+        {
+          "title": "Example Mystery",
+          "author": "Example Author B",
+          "description": null,
+          "progress_percent": 100
+        },
+        {
+          "title": "Example Voyage",
+          "author": "Example Author A",
+          "description": null,
+          "progress_percent": 100
+        }
+      ]
+    },
+    {
+      "subject_id": "science",
+      "subject_name": "Science",
+      "data_status": "fresh",
+      "coverage": {
+        "current": "observed",
+        "older_catch_up": "unknown"
+      },
+      "quality_warnings": [],
+      "observed_overdue_count": 0,
+      "assignments": [
+        {
+          "assignment_id": "science-assignment-example-1",
+          "native_assignment_id": "science-assignment-example-1",
+          "identity_basis": "provider",
+          "identity_confidence": "high",
+          "role": "current",
+          "status": "due",
+          "completion": "incomplete",
+          "completion_basis": "reported_percent",
+          "due_date": "2026-12-14",
+          "due_at": "2026-12-14T18:00:00+00:00",
+          "due_timezone": "Europe/London",
+          "due_precision": "time",
+          "reported_percent": 40,
+          "display_percent": 40,
+          "display_basis": "reported_percent",
+          "reading_points": null,
+          "instructions": "Due: Mon 14th December 6pm\n40%\nTask 1\n100%\nTask 2\n100%\nTask 3\n100%\nTask 4\n71%\nTask 5\n0%\nTask 6\n0%\nTask 7\n0%\nTask 8\n0%"
+        }
+      ],
+      "recognition": {
+        "total_xp": 3700,
+        "xp_level": 3
+      },
+      "current_book": null,
+      "recent_books": []
+    }
+  ]
+}

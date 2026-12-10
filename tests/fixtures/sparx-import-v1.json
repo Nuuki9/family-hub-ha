@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "binding": {
+    "system": "sparx",
+    "connectionId": "sparx-entry-example-1",
+    "childId": "child-example",
+    "learnerId": "learner-example"
+  },
+  "readAt": "2026-12-10T17:00:00Z",
+  "sourceObservedAt": "2026-12-10T15:30:00+00:00",
+  "sourceRevision": "synthetic-snapshot-001",
+  "health": {
+    "status": "fresh",
+    "declaredStatus": "fresh"
+  },
+  "coverage": [
+    {
+      "scope": "current",
+      "sourceSubjectId": "maths",
+      "status": "observed",
+      "range": null
+    },
+    {
+      "scope": "older_catch_up",
+      "sourceSubjectId": "maths",
+      "status": "unknown",
+      "range": null
+    },
+    {
+      "scope": "current",
+      "sourceSubjectId": "reader",
+      "status": "observed",
+      "range": null
+    },
+    {
+      "scope": "older_catch_up",
+      "sourceSubjectId": "reader",
+      "status": "unknown",
+      "range": null
+    },
+    {
+      "scope": "current",
+      "sourceSubjectId": "science",
+      "status": "observed",
+      "range": null
+    },
+    {
+      "scope": "older_catch_up",
+      "sourceSubjectId": "science",
+      "status": "unknown",
+      "range": null
+    }
+  ],
+  "records": [
+    {
+      "sourceKey": "[\"sparx\",\"sparx-entry-example-1\",\"child-example\",\"learner-example\",\"maths\",\"maths-assignment-example-1\"]",
+      "sourceIdentity": {
+        "assignmentId": "maths-assignment-example-1",
+        "nativeAssignmentId": "maths-assignment-example-1",
+        "subjectScope": "maths",
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "current",
+      "sourceSubject": {
+        "id": "maths",
+        "name": "Maths"
+      },
+      "subject": {
+        "id": "maths",
+        "name": "Maths",
+        "basis": "configured_alias"
+      },
+      "title": "Maths homework",
+      "titleBasis": "display_fallback",
+      "workTypes": [],
+      "description": {
+        "text": "Due: Wed 16th December 6pm\n0%",
+        "coverage": "present",
+        "basis": "sparx_instructions"
+      },
+      "publishedDue": {
+        "date": "2026-12-16",
+        "at": "2026-12-16T18:00:00+00:00",
+        "timeZone": "Europe/London",
+        "precision": "datetime"
+      },
+      "completion": {
+        "value": "incomplete",
+        "basis": "reported_percent",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": {
+        "reportedPercent": 0,
+        "displayPercent": 0,
+        "displayBasis": "reported_percent",
+        "readingPoints": null
+      },
+      "teacher": null,
+      "supportsCompletionWrite": false,
+      "completionTracking": "source",
+      "sourceStatus": "due",
+      "evidence": {
+        "assignment": {
+          "assignment_id": "maths-assignment-example-1",
+          "native_assignment_id": "maths-assignment-example-1",
+          "identity_basis": "provider",
+          "identity_confidence": "high",
+          "role": "current",
+          "status": "due",
+          "completion": "incomplete",
+          "completion_basis": "reported_percent",
+          "due_date": "2026-12-16",
+          "due_at": "2026-12-16T18:00:00+00:00",
+          "due_timezone": "Europe/London",
+          "due_precision": "time",
+          "reported_percent": 0,
+          "display_percent": 0,
+          "display_basis": "reported_percent",
+          "reading_points": null,
+          "instructions": "Due: Wed 16th December 6pm\n0%"
+        },
+        "subjectDataStatus": "fresh"
+      }
+    },
+    {
+      "sourceKey": "[\"sparx\",\"sparx-entry-example-1\",\"child-example\",\"learner-example\",\"reader\",\"reader:2026-12-17\"]",
+      "sourceIdentity": {
+        "assignmentId": "reader:2026-12-17",
+        "nativeAssignmentId": null,
+        "subjectScope": "reader",
+        "basis": "due_date",
+        "confidence": "low"
+      },
+      "sourceScope": "current",
+      "sourceSubject": {
+        "id": "reader",
+        "name": "Reader"
+      },
+      "subject": {
+        "id": "english",
+        "name": "English",
+        "basis": "sparx_reader_rule"
+      },
+      "title": "English homework",
+      "titleBasis": "display_fallback",
+      "workTypes": [
+        "reading"
+      ],
+      "description": {
+        "text": null,
+        "coverage": "missing",
+        "basis": "sparx_instructions"
+      },
+      "publishedDue": {
+        "date": "2026-12-17",
+        "at": "2026-12-17T08:00:00+00:00",
+        "timeZone": "Europe/London",
+        "precision": "datetime"
+      },
+      "completion": {
+        "value": "incomplete",
+        "basis": "reported_percent",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": {
+        "reportedPercent": 0,
+        "displayPercent": 0,
+        "displayBasis": "reported_percent",
+        "readingPoints": {
+          "earned": 0,
+          "target": 300
+        }
+      },
+      "teacher": null,
+      "supportsCompletionWrite": false,
+      "completionTracking": "source",
+      "sourceStatus": "due",
+      "evidence": {
+        "assignment": {
+          "assignment_id": "reader:2026-12-17",
+          "native_assignment_id": null,
+          "identity_basis": "due_date",
+          "identity_confidence": "low",
+          "role": "current",
+          "status": "due",
+          "completion": "incomplete",
+          "completion_basis": "reported_percent",
+          "due_date": "2026-12-17",
+          "due_at": "2026-12-17T08:00:00+00:00",
+          "due_timezone": "Europe/London",
+          "due_precision": "time",
+          "reported_percent": 0,
+          "display_percent": 0,
+          "display_basis": "reported_percent",
+          "reading_points": {
+            "earned": 0,
+            "target": 300
+          },
+          "instructions": null
+        },
+        "subjectDataStatus": "fresh"
+      }
+    },
+    {
+      "sourceKey": "[\"sparx\",\"sparx-entry-example-1\",\"child-example\",\"learner-example\",\"science\",\"science-assignment-example-1\"]",
+      "sourceIdentity": {
+        "assignmentId": "science-assignment-example-1",
+        "nativeAssignmentId": "science-assignment-example-1",
+        "subjectScope": "science",
+        "basis": "provider",
+        "confidence": "high"
+      },
+      "sourceScope": "current",
+      "sourceSubject": {
+        "id": "science",
+        "name": "Science"
+      },
+      "subject": {
+        "id": "science",
+        "name": "Science",
+        "basis": "configured_alias"
+      },
+      "title": "Science homework",
+      "titleBasis": "display_fallback",
+      "workTypes": [],
+      "description": {
+        "text": "Due: Mon 14th December 6pm\n40%\nTask 1\n100%\nTask 2\n100%\nTask 3\n100%\nTask 4\n71%\nTask 5\n0%\nTask 6\n0%\nTask 7\n0%\nTask 8\n0%",
+        "coverage": "present",
+        "basis": "sparx_instructions"
+      },
+      "publishedDue": {
+        "date": "2026-12-14",
+        "at": "2026-12-14T18:00:00+00:00",
+        "timeZone": "Europe/London",
+        "precision": "datetime"
+      },
+      "completion": {
+        "value": "incomplete",
+        "basis": "reported_percent",
+        "actualCompletedAt": null,
+        "actor": null
+      },
+      "progress": {
+        "reportedPercent": 40,
+        "displayPercent": 40,
+        "displayBasis": "reported_percent",
+        "readingPoints": null
+      },
+      "teacher": null,
+      "supportsCompletionWrite": false,
+      "completionTracking": "source",
+      "sourceStatus": "due",
+      "evidence": {
+        "assignment": {
+          "assignment_id": "science-assignment-example-1",
+          "native_assignment_id": "science-assignment-example-1",
+          "identity_basis": "provider",
+          "identity_confidence": "high",
+          "role": "current",
+          "status": "due",
+          "completion": "incomplete",
+          "completion_basis": "reported_percent",
+          "due_date": "2026-12-14",
+          "due_at": "2026-12-14T18:00:00+00:00",
+          "due_timezone": "Europe/London",
+          "due_precision": "time",
+          "reported_percent": 40,
+          "display_percent": 40,
+          "display_basis": "reported_percent",
+          "reading_points": null,
+          "instructions": "Due: Mon 14th December 6pm\n40%\nTask 1\n100%\nTask 2\n100%\nTask 3\n100%\nTask 4\n71%\nTask 5\n0%\nTask 6\n0%\nTask 7\n0%\nTask 8\n0%"
+        },
+        "subjectDataStatus": "fresh"
+      }
+    }
+  ],
+  "subjectSnapshots": [
+    {
+      "sourceSubjectId": "maths",
+      "sourceSubjectName": "Maths",
+      "subject": {
+        "id": "maths",
+        "name": "Maths",
+        "basis": "configured_alias"
+      },
+      "dataStatus": "fresh",
+      "recognition": {
+        "total_xp": 4500,
+        "xp_level": 4
+      },
+      "currentBook": null,
+      "recentBooks": [],
+      "qualityWarnings": [],
+      "observedOverdueCount": 0
+    },
+    {
+      "sourceSubjectId": "reader",
+      "sourceSubjectName": "Reader",
+      "subject": {
+        "id": "english",
+        "name": "English",
+        "basis": "sparx_reader_rule"
+      },
+      "dataStatus": "fresh",
+      "recognition": {
+        "total_srp": 9600,
+        "gold_reader": true,
+        "star_streak": {
+          "count": 6,
+          "since": "2026-11-05",
+          "pending_due_date": "2026-12-17",
+          "at_least": true
+        },
+        "star_observations": {
+          "2026-11-12": {
+            "starred": true,
+            "final": true
+          },
+          "2026-11-19": {
+            "starred": true,
+            "final": true
+          },
+          "2026-11-26": {
+            "starred": true,
+            "final": true
+          },
+          "2026-12-03": {
+            "starred": true,
+            "final": true
+          },
+          "2026-12-10": {
+            "starred": true,
+            "final": true
+          },
+          "2026-12-17": {
+            "starred": false,
+            "final": false
+          }
+        }
+      },
+      "currentBook": {
+        "title": "Example Adventure",
+        "author": "Example Author A",
+        "description": "A fictional book summary used for source-mapping tests.",
+        "progress_percent": 50
+      },
+      "recentBooks": [
+        {
+          "title": "Example Adventure",
+          "author": "Example Author A",
+          "description": null,
+          "progress_percent": 50
+        },
+        {
+          "title": "Example Mystery",
+          "author": "Example Author B",
+          "description": null,
+          "progress_percent": 100
+        },
+        {
+          "title": "Example Voyage",
+          "author": "Example Author A",
+          "description": null,
+          "progress_percent": 100
+        }
+      ],
+      "qualityWarnings": [],
+      "observedOverdueCount": 0
+    },
+    {
+      "sourceSubjectId": "science",
+      "sourceSubjectName": "Science",
+      "subject": {
+        "id": "science",
+        "name": "Science",
+        "basis": "configured_alias"
+      },
+      "dataStatus": "fresh",
+      "recognition": {
+        "total_xp": 3700,
+        "xp_level": 3
+      },
+      "currentBook": null,
+      "recentBooks": [],
+      "qualityWarnings": [],
+      "observedOverdueCount": 0
+    }
+  ],
+  "issues": [
+    {
+      "code": "older_catch_up_unknown",
+      "sourceKey": null
+    },
+    {
+      "code": "older_catch_up_unknown",
+      "sourceKey": null
+    },
+    {
+      "code": "provisional_identity",
+      "sourceKey": "[\"sparx\",\"sparx-entry-example-1\",\"child-example\",\"learner-example\",\"reader\",\"reader:2026-12-17\"]"
+    },
+    {
+      "code": "older_catch_up_unknown",
+      "sourceKey": null
+    }
+  ]
+}

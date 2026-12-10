@@ -1,0 +1,290 @@
+{
+  "entity_id": "calendar.child_example_homework",
+  "events": [
+    {
+      "start": {
+        "date": "2026-12-10"
+      },
+      "end": {
+        "date": "2026-12-11"
+      },
+      "summary": "Religious Education: Example half-term booklet",
+      "description": "Complete the three tasks in your homework booklet over the half term:\nWB 9 November - Primary research\nWB 23 November - Secondary research\nWB 7 December - Extended writing\nSet by Teacher A\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-1",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-12-11"
+      },
+      "end": {
+        "date": "2026-12-12"
+      },
+      "summary": "History: Revise for an assessment",
+      "description": "Revise for the assessment on Friday 11 December. Complete the paper revision guide and hand it in on 11 December. A guide is mentioned as attached; no attachment link is present in this export.\nSet by Teacher B\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-2",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-12-11"
+      },
+      "end": {
+        "date": "2026-12-12"
+      },
+      "summary": "Design and Technology: Example booklet task",
+      "description": "Complete the assigned task in your booklet.\nSet by Teacher C\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-3",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-12-11"
+      },
+      "end": {
+        "date": "2026-12-12"
+      },
+      "summary": "Art and Design / Art: Example photography competition",
+      "description": "Create a photograph and email it to your teacher before Friday 11 December. You do not have to participate.\nSet by Teacher D\nNot submitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-4",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-12-15"
+      },
+      "end": {
+        "date": "2026-12-16"
+      },
+      "summary": "Spanish: Example vocabulary due Tuesday",
+      "description": "Learn the assigned vocabulary.\nSet by Teacher E\nNot submitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-5",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-12"
+      },
+      "end": {
+        "date": "2026-11-13"
+      },
+      "summary": "English: Sparx Reader",
+      "description": "Set by Teacher F\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-6",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-12"
+      },
+      "end": {
+        "date": "2026-11-13"
+      },
+      "summary": "Religious Education: Earlier half-term booklet",
+      "description": "Set by Teacher A\nNot submitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-7",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-11"
+      },
+      "end": {
+        "date": "2026-11-12"
+      },
+      "summary": "Spanish: Earlier vocabulary 4",
+      "description": "Set by Teacher E\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-8",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-18"
+      },
+      "end": {
+        "date": "2026-11-19"
+      },
+      "summary": "Art and Design / Art: Example texture work",
+      "description": "Set by Teacher G\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-9",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-30"
+      },
+      "end": {
+        "date": "2026-12-01"
+      },
+      "summary": "Citizenship: Example online quiz",
+      "description": "Set by Teacher H\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-10",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-16"
+      },
+      "end": {
+        "date": "2026-11-17"
+      },
+      "summary": "Information and Communication Technology: Example booklet 3",
+      "description": "Set by Teacher I\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-11",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-18"
+      },
+      "end": {
+        "date": "2026-11-19"
+      },
+      "summary": "Spanish: Example reading assessment",
+      "description": "Set by Teacher E\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-12",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-17"
+      },
+      "end": {
+        "date": "2026-11-18"
+      },
+      "summary": "Spanish: Example assessment update",
+      "description": "Set by Teacher E\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-13",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-27"
+      },
+      "end": {
+        "date": "2026-11-28"
+      },
+      "summary": "Design and Technology: Example later booklet task",
+      "description": "Set by Teacher C\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-14",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-12-02"
+      },
+      "end": {
+        "date": "2026-12-03"
+      },
+      "summary": "Art and Design / Art: Example art homework",
+      "description": "Set by Teacher G\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-15",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-11-25"
+      },
+      "end": {
+        "date": "2026-11-26"
+      },
+      "summary": "Spanish: Earlier vocabulary 5",
+      "description": "Set by Teacher E\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-16",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-12-02"
+      },
+      "end": {
+        "date": "2026-12-03"
+      },
+      "summary": "Spanish: Earlier vocabulary 6",
+      "description": "Set by Teacher E\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-17",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-12-07"
+      },
+      "end": {
+        "date": "2026-12-08"
+      },
+      "summary": "Information and Communication Technology: Example booklet 4: Further tasks",
+      "description": "Set by Teacher I\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-18",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    },
+    {
+      "start": {
+        "date": "2026-12-09"
+      },
+      "end": {
+        "date": "2026-12-10"
+      },
+      "summary": "Spanish: Earlier vocabulary 7",
+      "description": "Set by Teacher E\nSubmitted",
+      "location": null,
+      "uid": "learner-example_edulink-item-example-19",
+      "recurrence_id": null,
+      "rrule": null,
+      "status": null
+    }
+  ]
+}

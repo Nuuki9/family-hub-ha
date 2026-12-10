@@ -1,0 +1,20 @@
+{
+  "state_class": "measurement",
+  "homework": [
+    {
+      "subject": "Art and Design / Art",
+      "activity": "Example photography competition",
+      "due": "2026-12-11",
+      "status": "Not submitted",
+      "days_until_due": 1
+    },
+    {
+      "subject": "Spanish",
+      "activity": "Example vocabulary due Tuesday",
+      "due": "2026-12-15",
+      "status": "Not submitted",
+      "days_until_due": 5
+    }
+  ],
+  "friendly_name": "Example Homework outstanding"
+}
