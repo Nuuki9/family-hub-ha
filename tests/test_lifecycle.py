@@ -19,7 +19,8 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="family-hub-lifecycle-")
         self.root = Path(self.directory.name)
-        self.entry = SimpleNamespace(entry_id="test-entry", data={"instance_id":"instance-test"})
+        self.entry = SimpleNamespace(entry_id="test-entry", data={"instance_id":"instance-test"}, options={},
+            async_on_unload=lambda unsub: None, add_update_listener=lambda listener: lambda: None)
         self.hass = SimpleNamespace(
             config=SimpleNamespace(path=lambda *parts: str(self.root.joinpath(*parts))),
             config_entries=SimpleNamespace(async_update_entry=self.update_entry),

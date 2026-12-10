@@ -3,11 +3,106 @@
     "step": {
       "user": {
         "title": "Family Hub",
-        "description": "Create the Family Hub storage foundation. This development version does not yet connect homework sources or create dashboard entities."
+        "description": "Choose this child’s existing homework entities. Family Hub only reads them; completion writeback is disabled.",
+        "data": {
+          "child_name": "Child’s name",
+          "time_zone": "Time zone",
+          "sparx_status_entity": "Sparx homework data status",
+          "edulink_todo_entity": "EduLink homework to-do list",
+          "edulink_calendar_entity": "EduLink homework calendar (recommended)"
+        }
       }
+    },
+    "error": {
+      "child_name_required": "Enter a name for this child.",
+      "invalid_time_zone": "Enter a valid time zone, for example Europe/London.",
+      "invalid_source_entity": "Select an entity belonging to the expected source integration and child device.",
+      "invalid_source_entry": "The selected entity is not linked to a valid source integration.",
+      "invalid_sparx_status": "Select Sparx’s Homework data status sensor with snapshot schema 1.",
+      "edulink_todo_required": "Select the EduLink to-do list as well as its calendar.",
+      "edulink_learner_unknown": "The EduLink learner identity could not be verified from its device.",
+      "edulink_child_mismatch": "Select the to-do list and calendar belonging to the same EduLink child device.",
+      "source_required": "Select at least one homework source.",
+      "duplicate_child": "This child configuration is duplicated.",
+      "source_already_mapped": "This source learner is already assigned to a child in Family Hub."
     },
     "abort": {
       "already_configured": "Family Hub is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add_child": "Add a child",
+          "edit_child": "Edit a child"
+        }
+      },
+      "add_child": {
+        "title": "Add a child",
+        "description": "Choose this child’s existing homework entities. Family Hub only reads them; completion writeback is disabled.",
+        "data": {
+          "child_name": "Child’s name",
+          "time_zone": "Time zone",
+          "sparx_status_entity": "Sparx homework data status",
+          "edulink_todo_entity": "EduLink homework to-do list",
+          "edulink_calendar_entity": "EduLink homework calendar (recommended)"
+        }
+      },
+      "child": {
+        "title": "Edit child sources",
+        "description": "Choose this child’s existing homework entities. Family Hub only reads them; completion writeback is disabled.",
+        "data": {
+          "child_name": "Child’s name",
+          "time_zone": "Time zone",
+          "sparx_status_entity": "Sparx homework data status",
+          "edulink_todo_entity": "EduLink homework to-do list",
+          "edulink_calendar_entity": "EduLink homework calendar (recommended)"
+        }
+      },
+      "edit_child": {
+        "title": "Choose a child",
+        "data": {
+          "child_id": "Child"
+        }
+      }
+    },
+    "error": {
+      "child_name_required": "Enter a name for this child.",
+      "invalid_time_zone": "Enter a valid time zone, for example Europe/London.",
+      "invalid_source_entity": "Select an entity belonging to the expected source integration and child device.",
+      "invalid_source_entry": "The selected entity is not linked to a valid source integration.",
+      "invalid_sparx_status": "Select Sparx’s Homework data status sensor with snapshot schema 1.",
+      "edulink_todo_required": "Select the EduLink to-do list as well as its calendar.",
+      "edulink_learner_unknown": "The EduLink learner identity could not be verified from its device.",
+      "edulink_child_mismatch": "Select the to-do list and calendar belonging to the same EduLink child device.",
+      "source_required": "Select at least one homework source.",
+      "duplicate_child": "This child configuration is duplicated.",
+      "source_already_mapped": "This source learner is already assigned to a child in Family Hub."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "data_status": {
+        "name": "Data status",
+        "state": {
+          "not_configured": "Not configured",
+          "imported": "Imported",
+          "partial": "Partially imported",
+          "unavailable": "Unavailable"
+        }
+      },
+      "stored_assignments": {
+        "name": "Stored assignments"
+      },
+      "source_errors": {
+        "name": "Source errors"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Read source data"
+      }
     }
   }
 }

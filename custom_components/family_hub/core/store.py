@@ -132,6 +132,46 @@ class HomeworkStore:
             (scope, digest, reason, encode(record), read_at, read_at),
         )
 
+    def import_source(self, payload, *, binding, read_at, arguments=None):
+        """Translate/validate off the HA event loop, then commit the source batch."""
+        from .adapters import adapt_edulink, adapt_sparx
+        from jsonschema import ValidationError
+
+        adapter = adapt_sparx if binding["system"] == "sparx" else adapt_edulink
+        try:
+            envelope = adapter(payload, binding=binding, read_at=read_at, **(arguments or {}))
+        except (ValidationError, ValueError, TypeError, KeyError):
+            raise ValueError("invalid_source_data") from None
+        result = self.import_envelope(envelope)
+        return {"result": result, "health": envelope["health"], "issues": envelope["issues"],
+                "sourceObservedAt": envelope["sourceObservedAt"]}
+
+    def record_source_failure(self, *, binding, read_at, code):
+        """Persist an operational failure without changing homework facts."""
+        if code not in ("source_unavailable", "invalid_source_data", "source_binding_changed"):
+            raise ValueError("Unsupported failure code")
+        scope = encode([binding[k] for k in ("system", "connectionId", "learnerId")])
+        timestamp = utc(read_at)
+        with self.transaction():
+            old = self._db.execute("SELECT * FROM source_scopes WHERE id=?", (scope,)).fetchone()
+            if old and old["child_id"] != binding["childId"]:
+                raise ValueError("Source learner ownership mismatch")
+            if old and timestamp < old["last_read_at"]:
+                return
+            data = json.loads(old["envelope_json"]) if old else {
+                "coverage": [], "issues": [], "sourceRevision": None,
+            }
+            changed = data.get("readError") != code or data.get("health", {}).get("status") != "unavailable"
+            data.update(health={"status": "unavailable", "declaredStatus": "unknown"}, readError=code)
+            if old:
+                self._db.execute("UPDATE source_scopes SET envelope_json=? WHERE id=?", (encode(data), scope))
+            else:
+                self._db.execute("INSERT INTO source_scopes VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?)",
+                    (scope, binding["childId"], binding["system"], binding["connectionId"],
+                     binding["learnerId"], str(uuid4()), timestamp, encode(data)))
+            if changed:
+                self._event(binding["childId"], scope, None, "source_read_failed", timestamp, None, {"code":code})
+
     def import_envelope(self, envelope):
         # Schema reads/imports happen on the database worker, never HA's event loop.
         from .adapters import validate_import
@@ -314,7 +354,7 @@ class HomeworkStore:
                        "presentInLatestBatch": bool(observation["present"]),
                        "health": scope_data["health"], "coverage": scope_data["coverage"],
                        "latestCompletion": json.loads(observation["latest_json"])["completion"]}
-            if not observation["present"]:
+            if not observation["present"] or scope_data["health"]["status"] == "unavailable":
                 effective["supportsCompletionWrite"] = False
         return {"id": row["id"], "childId": row["child_id"], "revision": row["revision"],
                 "source": source, "family": family, "effective": effective,

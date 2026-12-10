@@ -17,3 +17,16 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python tools/check_package.py
       - run: python -W error::ResourceWarning -m unittest discover -s tests
+  ha-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-ha-test.txt
+      - run: python -m pip install -r requirements-ha-test.txt
+      - run: python -m pytest tests/ha -q

@@ -13,7 +13,7 @@ class WorkerBusy(RuntimeError):
 
 class StorageWorker:
     ALLOWED = frozenset({
-        "register_child", "import_envelope", "get_assignment", "list_assignments",
+        "register_child", "import_envelope", "import_source", "record_source_failure", "get_assignment", "list_assignments",
         "set_family_additions", "history", "subject_snapshots", "book_catalogue", "snapshot", "backup",
     })
 

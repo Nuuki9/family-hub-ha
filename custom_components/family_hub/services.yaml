@@ -1,0 +1,10 @@
+get_snapshot:
+  name: Get homework snapshot
+  description: Return the read-only Family Hub data snapshot. Requires administrator access.
+  fields:
+    config_entry_id:
+      name: Family Hub integration
+      required: true
+      selector:
+        config_entry:
+          integration: family_hub

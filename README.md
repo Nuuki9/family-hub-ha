@@ -2,7 +2,9 @@
 
 Integration-owned homework data for the Family Hub project. The separate [family-hub repository](https://github.com/Nuuki9/family-hub) holds the PWA and product/cross-system design.
 
-**Development foundation, not yet ready for a family pilot.** Current code provides validated offline Sparx/EduLink adapters, transactional SQLite storage and an HA setup/unload scaffold. It does not yet connect live sources, create dashboard entities, expose the PWA API, match assignments across sources or write completions back to EduLink. No release is published by this change.
+**Version 0.2.0 is a read-only data-validation pilot.** It connects existing Sparx/EduLink HA interfaces to transactional SQLite storage and exposes small diagnostic entities plus an admin-only snapshot action. Setup/import/reload and source/error handling are tested against real HA Core 2026.12.0 with synthetic providers. No household deployment or GitHub release is performed by this change.
+
+Start with the [read-only pilot guide](docs/read-only-pilot.md). This is not the finished homework app: cross-source matching, practical deadlines/RAG, completion writes, PWA API, Listo and notifications remain pending.
 
 ## Implemented
 
@@ -14,6 +16,8 @@ Integration-owned homework data for the Family Hub project. The separate [family
 - Scoped teacher records; subject recognition and book observations; a provisional book metadata catalogue that preserves richer descriptions.
 - A bounded database worker owning one SQLite connection on its own thread.
 - Verified SQLite backups and explicit errors for missing/corrupt/wrong-instance/unsupported-schema storage.
+- Child/source setup and options, registry-backed bindings, five-minute/event-triggered cached imports, partial-data/error handling and redacted operational diagnostics.
+- A Family Hub status/count/error device, source-read button and admin-only `family_hub.get_snapshot` response action. No source-write actions.
 
 The HA domain is `family_hub`. Its future deployment stores data at `<config>/family_hub/<entry_id>/homework.sqlite3`, inside HA's persistent config volume. No separate backend/database server is introduced.
 
@@ -27,7 +31,17 @@ python3 -m venv .venv
 .venv/bin/python -W error::ResourceWarning -m unittest discover -s tests
 ```
 
-The current suite has 66 checks: 32 adapter/contract, 25 persistent-store, 6 worker and 3 lifecycle-interface checks. Store/worker checks use actual temporary SQLite files and threads. HA lifecycle checks use interface doubles, not a real HA installation. A live/pinned HA setup test, config-flow validation and packaging validation remain before deployment.
+The lightweight suite has 69 checks: 32 adapter/contract, 28 persistent-store, 6 worker and 3 lifecycle-interface checks. Store/worker checks use actual temporary SQLite files and threads.
+
+A separate suite has 20 tests on real HA Core 2026.12.0, matching the target instance version. It exercises real loader/config/options flows, entity/service registration, source transports, permissions, failures and reloads; its source providers are sanitised stand-ins. It does not contact school portals or a household HA instance. Run it in a separate environment:
+
+```sh
+python3 -m venv .venv-ha
+.venv-ha/bin/python -m pip install -r requirements-ha-test.txt
+.venv-ha/bin/python -m pytest tests/ha -q
+```
+
+Both suites are configured in CI. A remote CI result is only available after the workflow is pushed/run.
 
 Try persistent imports with synthetic data:
 
@@ -48,6 +62,6 @@ Try persistent imports with synthetic data:
 
 See [persistence behaviour](docs/persistence.md) and [implementation roadmap](docs/roadmap.md). This repository is now the runtime source of truth; the old tools/SQL in family-hub remain design/reference material.
 
-Role/user mapping is not implemented. Repository methods are internal trusted calls with child-scoped ownership checks, not a public API or a substitute for authorisation. No source-write actions or unauthenticated ingestion endpoints exist in this slice. HACS/manifest files establish the package layout for later deployment; they do not indicate pilot readiness.
+Full parent/child PWA role mapping is not implemented. The current full-data action requires HA admin access; repository methods remain internal trusted calls with child-scoped ownership checks. No source-write actions or unauthenticated ingestion endpoints exist. Diagnostic counts are not workload/priority/all-clear signals. Publish/push the pilot code before installing it through HACS; the guide also covers manual installation.
 
 Keep school exports, credentials and runtime databases outside Git. Examples in `tests/fixtures` use synthetic child/source/teacher identifiers and book metadata. Persistent files, private exports and development environments are ignored.

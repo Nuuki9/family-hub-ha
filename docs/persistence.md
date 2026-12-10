@@ -1,6 +1,6 @@
 # Persistent import foundation
 
-Storage version: 1. Import contract: 1. First implementation slice, 10 December 2026.
+Storage version: 1. Import contract: 1. Storage foundation plus read-only source pilot, 10 December 2026.
 
 The product repository's earlier SQL was a reference, never a deployed schema. This implementation starts a new database and does not claim to migrate that SQL. Any actual future schema upgrade must use an ordered, backed-up migration; other versions are currently refused without altering their data.
 
@@ -36,7 +36,7 @@ Subject snapshots retain source XP/levels, SRP, Gold Reader, streak lower-bound 
 
 All database create/read/write/validation/backup/close operations run through a dedicated single-thread executor. SQLite's thread-ownership check remains enabled. Up to 16 queued/running calls are accepted; excess calls receive `WorkerBusy` before being queued. Cancelled request waiters do not cancel already accepted transactions or free capacity prematurely. Close prevents new work, drains accepted work and closes SQLite on its owner thread.
 
-The initial HA scaffold opens the worker and obtains a committed in-memory projection, then unload closes it. Restored state is explicitly marked `requiresSourceRefresh`; persisted health is historical context, not a new successful school fetch. Assignment observation health is the imported evaluation as of its read clock; consumers must evaluate freshness again before making a current policy decision. There are no entities claiming an all-clear in this slice.
+The HA runtime opens the worker, registers configured children, reads source caches through the coordinator and publishes a committed in-memory projection. Unload stops source listeners/scheduled refreshes, waits for in-flight imports and closes the worker. Restored state is explicitly marked `requiresSourceRefresh`; persisted health is historical context, not a new successful school fetch. Assignment observation health is the imported evaluation as of its read clock; consumers must evaluate freshness again before making a current policy decision. Diagnostic entities expose data-import health/counts and a content revision; none claims a homework all-clear. Cache-read timestamps alone do not change the content revision. The full snapshot action is HA-admin-only; no PWA API or source-write endpoint is introduced.
 
 Backups use SQLite's online backup API, verify integrity and foreign keys, and publish a private snapshot atomically without replacing an existing target. Database/snapshot files use owner-only creation permissions. Backup rotation, portable exports, restore UI, Repair notifications and full migration handling are not yet implemented. No retention deletion or automatic purge runs.
 
@@ -44,4 +44,6 @@ Backups use SQLite's online backup API, verify integrity and foreign keys, and p
 
 Tests prove repeat import/restart identity, separate family overrides, meaningful history, atomic batch rollback, scoped ownership, source-order protection, description preservation, book metadata preservation, consistent backups, worker ownership/cancellation/capacity and setup/unload behaviour against HA interface doubles.
 
-They do not prove real HA loader/config-flow compatibility, source transport/health, role-based API permissions, source matching, recovery decisions, notification rules, queued source writes or live readback. Those remain explicit next milestones. No household data or production database was changed by the tests.
+The separate real-HA suite now exercises loader/config/options flows, entities/services, source read transports, admin protection, source failures, rename handling and reload against HA Core 2026.12.0 using synthetic providers. It does not prove the household deployment or live school-source behaviour. Cross-source matching, parent/child PWA permissions, recovery decisions, notification rules, queued source writes and real readback remain next milestones. No household data or production database was changed by the tests.
+
+Operational read failures now update source health and append only meaningful failure/recovery transitions without replacing homework facts. Supplementary calendar failures can retain valid primary to-do imports. Removing a configured source retains its assignments/history and marks their runtime projection unconfigured; it does not delete schoolwork. See the [pilot guide](read-only-pilot.md).

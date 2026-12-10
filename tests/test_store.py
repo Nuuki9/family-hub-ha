@@ -315,6 +315,36 @@ class StoreTests(unittest.TestCase):
             HomeworkStore(self.path, instance_id="instance-test", create=True)
         self.assertEqual(self.store._db.execute("PRAGMA user_version").fetchone()[0], 99)
 
+    def test_read_failure_is_deduplicated_and_recovery_retains_assignment_identity(self):
+        self.store.import_envelope(self.edulink)
+        assignment = self.by_key(self.edulink["records"][0]["sourceKey"])
+        self.store.record_source_failure(binding=self.edulink["binding"],
+            read_at="2026-12-10T17:01:00Z", code="source_unavailable")
+        self.store.record_source_failure(binding=self.edulink["binding"],
+            read_at="2026-12-10T17:02:00Z", code="source_unavailable")
+        failed = self.by_key(self.edulink["records"][0]["sourceKey"])
+        self.assertEqual(failed["id"], assignment["id"])
+        self.assertFalse(failed["effective"]["supportsCompletionWrite"])
+        self.assertEqual(len([e for e in self.history() if e["kind"] == "source_read_failed"]), 1)
+        self.store.import_envelope(later(self.edulink))
+        recovered = self.by_key(self.edulink["records"][0]["sourceKey"])
+        self.assertEqual(recovered["id"], assignment["id"])
+        self.assertTrue(recovered["effective"]["supportsCompletionWrite"])
+
+    def test_older_failure_does_not_replace_successful_source_status(self):
+        self.store.import_envelope(self.sparx)
+        self.store.record_source_failure(binding=self.sparx["binding"],
+            read_at="2026-12-10T16:59:00Z", code="source_unavailable")
+        assignment = self.by_key(self.sparx["records"][0]["sourceKey"])
+        self.assertEqual(assignment["observation"]["health"]["status"], "fresh")
+
+    def test_import_source_validates_without_retaining_invalid_school_data_in_error(self):
+        snapshot = fixture("sparx-snapshot-v1.json")
+        snapshot.update(schema_version=99, child="PRIVATE CHILD DATA")
+        with self.assertRaisesRegex(ValueError, "^invalid_source_data$"):
+            self.store.import_source(snapshot,binding=self.sparx["binding"],read_at=self.sparx["readAt"])
+        self.assertEqual(self.assignments(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

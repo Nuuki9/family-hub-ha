@@ -21,7 +21,11 @@ def main():
         (COMPONENT / "translations/en.json").read_text()
     )
     assert (ROOT / "hacs.json").exists()
-    print("Package Python/JSON assets and basic layout valid; real HA validation remains pending.")
+    for asset in ("core/storage.sql", "contracts/homework-import-v1.schema.json",
+                  "contracts/sparx-snapshot-v1.schema.json", "contracts/edulink-todo-v1.schema.json",
+                  "services.yaml"):
+        assert (COMPONENT / asset).is_file(), asset
+    print("Static package Python/JSON assets and basic layout valid; HA runtime tests are a separate check.")
 
 
 if __name__ == "__main__":
