@@ -2,6 +2,9 @@
 
 from dataclasses import dataclass
 from copy import deepcopy
+from datetime import UTC, datetime
+
+from .core.homework_view import homework_view
 
 from .const import DOMAIN
 from .core.worker import StorageWorker
@@ -28,7 +31,11 @@ async def async_setup(hass, config):
         runtime = entry.runtime_data
         if runtime.coordinator and not runtime.coordinator.last_update_success:
             raise ServiceValidationError("Family Hub storage is unavailable; check the integration status")
-        return deepcopy(runtime.coordinator.data if runtime.coordinator else runtime.projection)
+        snapshot = deepcopy(runtime.coordinator.data if runtime.coordinator else runtime.projection)
+        now = datetime.now(UTC)
+        for child in snapshot["children"]:
+            child["homeworkView"] = homework_view(child, now)
+        return snapshot
 
     async_register_admin_service(hass, DOMAIN, "get_snapshot", get_snapshot,
         schema=vol.Schema({vol.Required("config_entry_id"):str}), supports_response=SupportsResponse.ONLY)

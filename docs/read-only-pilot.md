@@ -64,3 +64,17 @@ The sanitised test data yields 22 stored records (3 Sparx plus 19 EduLink). Live
 Validate this output against the real source views. Then implement source matching and canonical policies, practical deadlines/RAG, and only subsequently a durable EduLink completion outbox/readback. Listo's transport/evidence contract, parent/child PWA permissions, notifications and household UI remain separate work. This pilot has no completion actions, gaming/free-time rules, or notification delivery.
 
 See [HACS custom repositories](https://hacs.dev/docs/faq/custom_repositories/) and the [implementation roadmap](roadmap.md).
+
+## Homework view preview
+
+The admin snapshot now includes a `homeworkView` for each child. It groups
+assignments and supplies a reason for the workload signal. The trial workload
+rule is amber for four or more pending assignments through the next four
+calendar days. A finish-by date tomorrow also triggers amber. The view leaves
+a clear signal unconfirmed while source coverage is incomplete.
+
+The preview uses explicit family metadata for optional work, revision labels
+and a decision that missed work is no longer required. There is no HA editing
+screen in this slice. For the December example, the agreed family annotations
+are Spanish and History as revision, the Art competition as optional, and
+the older Religious Education booklet as closed without completion.

@@ -407,7 +407,8 @@ class HomeworkStore:
 
     @staticmethod
     def _validate_additions(changes):
-        vocabularies = {"size": ("small", "medium", "large"),
+        vocabularies = {"recoveryDecision": ("not_required",),
+                        "size": ("small", "medium", "large"),
                         "obligation": ("required", "optional", "unknown"),
                         "deliveryMode": ("online", "offline", "mixed")}
         allowed = {*vocabularies, "title", "description", "note", "plannedFor", "workTypes",
